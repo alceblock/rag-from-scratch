@@ -59,7 +59,8 @@ When a user submits a question, the system retrieves relevant document fragments
 - **Generative Model**: `Qwen/Qwen2.5-0.5B-Instruct` (answer generation)
 - **Deep Learning Framework**: PyTorch (model inference)
 
->[!NOTE] the project deliberately avoids high-level RAG frameworks such as LangChain. The objective is to implement and understand the underlying components directly.
+> [!NOTE] 
+> The project deliberately avoids high-level RAG frameworks such as LangChain. The objective is to implement and understand the underlying components directly.
 
 
 ## Project structure
@@ -185,7 +186,8 @@ The main parameters can be adjusted in `src/config.py`.
 - `CHUNK_OVERLAP`: Overlap between consecutive chunks
 - `TOP_K`: Number of chunks retrieved for each query.
 
-> [!WARNING] If you update the project in any way, remember to include a .gitignore file in the project.
+> [!WARNING] 
+> If you update the project in any way, remember to include a .gitignore file in the project.
 
 
 <a name="hardware-spec"></a>
@@ -230,12 +232,14 @@ Example of questions with WRONG answer:
 - Each full-time employee accrues how many working days of annual leave per calendar year? 
 
 ANSWER: "ONES"; CORRECT answer is 25 working days, reference: "Each full-time employee accrues 25 working days of annual leave per calendar year".
-> [!NOTE]: the correct answer is in chunk 1 with ```Distance: 0.3910 and Similarity: 0.6090```: "[...] Each full-time employee accrues 25 working days of annual leave per calendar year[...]"
+> [!NOTE]
+> The correct answer is in chunk 1 with ```Distance: 0.3910 and Similarity: 0.6090```: "[...] Each full-time employee accrues 25 working days of annual leave per calendar year[...]"
 
 - How long are retained monthly backups? 
 
 ANSWER: "one month"; CORRECT answer is 12 months, reference: "Daily backups are retained for 30 days; one monthly backup is retained for 12 months".
-> [!NOTE]: the correct answer is in chunk 1 with ```Distance: 0.3805 and Similarity: 0.6195``` "[...]Daily backups are retained for 30 days; one monthly backup is retained for 12 months.[...]"
+> [!NOTE]
+> The correct answer is in chunk 1 with ```Distance: 0.3805 and Similarity: 0.6195``` "[...]Daily backups are retained for 30 days; one monthly backup is retained for 12 months.[...]"
 
 Example of questions with CORRECT answer:
 - How many hours has a standard working week?
