@@ -82,6 +82,20 @@ When a user submits a question, the system retrieves relevant document fragments
 - All the files starting with ```test_``` are used to test the correspondent action.
 For example: ```test_embeddings.py``` tests ```embeddings.py```.
 
+### data/documents
+The documents currently present in the folder are light testing material. Upload your own in the folder.
+
+> [!NOTE]
+When uploading your own documents, remember that all the files and functions related to test have been built using ground-truth annotation.
+This means that they will have to be updated in accordance with the newly uploaded documents or they will generally be useless.
+
+> [!NOTE] 
+> Heavy volume of documents has not been tested and may affect the performance.
+
+> [!WARNING]
+> The model used is sensible to the language. For this reason remember only documents in English will provide good results.
+
+
 
 ## Installation
 ### 1. Clone the repository
@@ -114,7 +128,7 @@ pip install -r requirements.txt
 ### 4. Configure the Hugging Face model
 The project uses a model hosted on Hugging Face.
 
-Authenticate if required:
+Authenticate if required (usually not needed):
 
 ```bash
 hf auth login
@@ -186,6 +200,9 @@ The main parameters can be adjusted in `src/config.py`.
 - `CHUNK_OVERLAP`: Overlap between consecutive chunks
 - `TOP_K`: Number of chunks retrieved for each query.
 
+Other constant you can find in `/config.py`:
+- `DO_DEBUG`: Turn on/off addictional prints and info. It does not affect the process or parameters in any way.
+
 > [!WARNING] 
 > If you update the project in any way, remember to include a .gitignore file in the project.
 
@@ -198,7 +215,8 @@ The hardware device used to test the code has the following specifications:
 - Processors: arm64
 - Chip: Apple M2
 - Total Number of Cores: 8 (4 performance and 4 efficiency)
-- 8GB RAM, available ~2GB
+- 8GB RAM, available ~2GB during tests
+
 You can run ```check_hardware.py``` and ```check_memory.py``` in order to get more info about your hardware and memory.
 
 
@@ -220,7 +238,7 @@ The current implementation includes:
 ### Limits of the model
 The model (Qwen/Qwen2.5-0.5B-Instruct) still miss some answer.
 
-It is important to notice that, in the tested examples, the chunks always contains the correct answer, leaving all the respinsibility on the model itself or its promt used in the process to generate the answer; [(see the examples below)](#wrong-answer).
+It is important to notice that, in the tested examples, the chunks always contains the correct answer, leaving (unless further testing reveals otherwise) all the respinsibility on the model itself or its promt used in the process to generate the answer; [(see the examples below)](#wrong-answer).
 
 The main cause for this is that the model itself is a small one and it is a partially forced choice due to the hardware limitations. Nevertheless, future versions will aim to improve it and hopefully solve this aspect.
 
